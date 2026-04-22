@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="text-center">View Your Result</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label>Enter Roll Number</label>
+                        <input type="text" name="roll_no" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">View Result</button>
+                </form>
+            </div>
+        </div>
+        
+        {% if result_data %}
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Result for {{ result_data.student.name }}</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Student ID:</strong> {{ result_data.student.student_id }}</p>
+                <p><strong>Class:</strong> {{ result_data.student.class_name }}</p>
+                <p><strong>Roll Number:</strong> {{ result_data.student.roll_no }}</p>
+                
+                <table class="table table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for result in result_data.results %}
+                        <tr>
+                            <td>{{ result.subject_name }}</td>
+                            <td>{{ result.marks }}/{{ result.total_marks }}</td>
+                            <td>{{ result.grade }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot class="table-primary">
+                        <tr>
+                            <th>Total</th>
+                            <th>{{ result_data.total_obtained }}/{{ result_data.total_max }}</th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Percentage</th>
+                            <th>{{ result_data.percentage }}%</th>
+                        </tr>
+                        <tr>
+                            <th colspan="2">Overall Grade</th>
+                            <th>{{ result_data.overall_grade }}</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

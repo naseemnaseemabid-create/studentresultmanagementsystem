@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h3>Add Student Result</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label>Select Student</label>
+                        <select name="student_id" class="form-control" required>
+                            <option value="">-- Select Student --</option>
+                            {% for student in students %}
+                            <option value="{{ student.student_id }}">
+                                {{ student.name }} ({{ student.roll_no }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Select Subject</label>
+                        <select name="subject_id" class="form-control" required>
+                            <option value="">-- Select Subject --</option>
+                            {% for subject in subjects %}
+                            <option value="{{ subject.subject_id }}">
+                                {{ subject.subject_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Marks Obtained</label>
+                        <input type="number" name="marks" class="form-control" required min="0" max="100">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save Result</button>
+                </form>
+                <div class="alert alert-info mt-3">
+                    <small>Grade will be calculated automatically</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
